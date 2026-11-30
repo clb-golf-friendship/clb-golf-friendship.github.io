@@ -1359,7 +1359,7 @@
     <!-- VIEW 5: BẢNG ĐIỂM & HDC (LEADERBOARD) - MỤC RIÊNG CHUYÊN SÂU THEO YÊU CẦU -->
     <div id="view-leaderboard" class="tab-view hidden">
 
-    <!-- Breadcrumb Header for Bảng Điểm & Danh Sách Hội Viên -->
+    <!-- Breadcrumb Header for Bảng Điểm & Quy Đổi Handicap -->
     <div class="bg-[#0A2F1D] text-white py-4 border-b border-[#C89D45]/30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs">
         <div class="flex items-center gap-2 text-white/75">
@@ -1367,156 +1367,39 @@
             <i class="fa-solid fa-house text-[#C89D45]"></i> <span>Trang chủ</span>
           </button>
           <span class="text-white/40">/</span>
-          <span class="text-[#E2C178] font-bold">Bảng Điểm & Danh Sách Hội Viên</span>
+          <span class="text-[#E2C178] font-bold">Bảng Điểm &amp; Quy Đổi HDC</span>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-white/70">
           <span class="w-1.5 h-1.5 rounded-full bg-[#E2C178]"></span>
-          <span>18 Golfer chính thức • Mã vHandicap VGA & Tính điểm Net</span>
+          <span>Quy đổi Course Handicap chuẩn WHS / VGA &amp; Tính điểm Net</span>
         </div>
       </div>
     </div>
 <section id="leaderboard" class="py-20 lg:py-28 bg-[#F2EDE2] border-y border-[#C89D45]/25">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center mb-10">
+        <div class="max-w-3xl mx-auto text-center mb-8">
           <span class="inline-block px-3.5 py-1 rounded-full bg-[#0A2F1D]/10 text-[#0A2F1D] text-xs font-bold uppercase tracking-[0.2em] mb-3">
-            Danh Bạ Hội Viên • Lịch Nhắc Sự Kiện &amp; Handicap
+            Chuyên Môn Thi Đấu • WHS &amp; System 36
           </span>
           <h2 class="font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-bold text-[#072215]">
-            Danh Sách Hội Viên, Lịch Nhắc &amp; Bảng Điểm HDC
+            Bảng Điểm &amp; Quy Đổi Handicap
           </h2>
           <p class="text-sm sm:text-base text-[#4A5550] mt-3">
-            Quản lý tập trung danh sách 18 thành viên chính thức, tự động nhắc lịch kỷ niệm Ngày thành lập CLB (05/11), lịch sinh nhật hội viên hàng tháng và tính điểm Net chuẩn System 36.
+            Theo dõi Handicap Index, tự động quy đổi HDC Sân theo 29 sân golf miền Bắc, tính điểm Net Score, System 36 và chia Flight thi đấu.
           </p>
         </div>
 
-        <!-- NEW: LỊCH NHẮC SỰ KIỆN TRỌNG ĐIỂM & SINH NHẬT HỘI VIÊN (CLUB REMINDER HUB) -->
-        <div id="clubReminderHub" class="mb-10 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-[#C89D45]/45">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-100">
-            <div class="flex items-start sm:items-center gap-3.5">
-              <div class="w-12 h-12 rounded-2xl bg-[#072215] text-[#E2C178] flex items-center justify-center text-xl shadow-md flex-shrink-0">
-                <i class="fa-solid fa-bell"></i>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#A67C27]">Tiện ích Công đoàn &amp; Ban Thư ký</span>
-                  <span id="currentDateBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#C89D45]/40 text-[#072215] text-[11px] font-semibold">Hôm nay</span>
-                </div>
-                <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#072215] mt-0.5">
-                  Lịch Nhắc Ngày Thành Lập CLB (05/11) &amp; Sinh Nhật Thành Viên
-                </h3>
-              </div>
-            </div>
-
-            <!-- Month / Mode Filter Controls -->
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="reminderMonthFilter" aria-label="Lọc lịch nhắc theo tháng" class="px-3.5 py-2 rounded-xl border border-[#C89D45]/50 text-xs sm:text-sm bg-[#FAF8F3] text-[#072215] font-bold focus:outline-none focus:border-[#072215]">
-                <option value="UPCOMING">🔔 Sắp diễn ra gần nhất (Đếm ngược)</option>
-                <option value="ALL">📅 Toàn bộ 12 tháng trong năm (18/18 Hội viên)</option>
-                <option value="11">🏆 Tháng 11 (Kỷ niệm CLB 05/11 &amp; 2 Sinh nhật)</option>
-                <option value="12">🎂 Tháng 12 (5 Hội viên sinh nhật)</option>
-                <option value="1">🎂 Tháng 1 (2 Hội viên sinh nhật)</option>
-                <option value="2">🎂 Tháng 2 (Sinh nhật Chủ tịch CLB)</option>
-                <option value="3">🎂 Tháng 3</option>
-                <option value="4">🎂 Tháng 4 (2 Hội viên sinh nhật)</option>
-                <option value="5">🎂 Tháng 5</option>
-                <option value="6">🎂 Tháng 6 (2 Hội viên sinh nhật)</option>
-                <option value="7">🎂 Tháng 7 (2 Lãnh đạo sinh nhật)</option>
-                <option value="8">🎂 Tháng 8 (1 Hội viên sinh nhật)</option>
-                <option value="9">🎂 Tháng 9</option>
-                <option value="10">🎂 Tháng 10 (1 Hội viên sinh nhật)</option>
-                <option value="MISSING">✅ Kiểm tra hội viên thiếu ngày sinh (0)</option>
-              </select>
-              <button type="button" id="btnOpenBirthdayECardHub" class="px-3.5 py-2 rounded-xl bg-gold-gradient text-[#072215] hover:brightness-110 text-xs font-bold shadow-md transition-all flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>🎂 Thiệp Sinh Nhật &amp; 3 Mẫu Lời Chúc Zalo</span>
-              </button>
-              <button type="button" id="toggleAddCustomReminderBtn" class="px-3.5 py-2 rounded-xl bg-[#072215] hover:bg-[#134B30] text-[#E2C178] text-xs font-bold transition-all flex items-center gap-1.5">
-                <i class="fa-solid fa-calendar-plus"></i> <span>+ Thêm lịch nhắc CLB</span>
-              </button>
-            </div>
+        <!-- Quick Link Bar to Member Directory & Birthdays in Hội Viên -->
+        <div class="mb-8 p-4 sm:px-6 rounded-2xl bg-white border border-[#C89D45]/40 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-xs sm:text-sm text-[#4A5550]">
+            <span class="w-9 h-9 rounded-xl bg-[#072215] text-[#E2C178] flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-cake-candles"></i>
+            </span>
+            <span><strong>Danh bạ 18 Hội viên</strong> (Ngày sinh, Size áo, Thẻ VIP) &amp; <strong>Lịch Mừng Sinh Nhật</strong> được đặt trang trọng tại mục <strong>Hội viên</strong>.</span>
           </div>
-
-          <!-- Optional Quick Form to Add Custom Club Event Reminder -->
-          <form id="customReminderForm" class="hidden mt-5 p-4 rounded-2xl bg-[#FAF8F3] border border-[#C89D45]/40 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-5">
-              <label for="crTitle" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Tên sự kiện / Lịch nhắc CLB *</label>
-              <input type="text" id="crTitle" required placeholder="VD: Outing Tháng 11 &amp; Mừng Sinh Nhật..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
-            </div>
-            <div class="sm:col-span-3">
-              <label for="crDate" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Ngày &amp; Tháng (DD/MM) *</label>
-              <input type="text" id="crDate" required placeholder="VD: 15/11" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="crNote" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Địa điểm / Ghi chú</label>
-              <input type="text" id="crNote" placeholder="VD: Sân Long Biên" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
-            </div>
-            <div class="sm:col-span-2">
-              <button type="submit" class="w-full py-2 px-3 rounded-xl bg-gold-gradient text-[#072215] font-bold text-xs shadow-sm">
-                Lưu lịch nhắc
-              </button>
-            </div>
-          </form>
-
-          <!-- Top 2 Spotlight Cards: (1) Club Founding Day 05/11 Countdown & (2) Next Upcoming Member Birthdays -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-            <!-- Card A: Founding Anniversary 05/11 Countdown -->
-            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#072215] via-[#0E3823] to-[#072215] text-white p-6 border border-[#C89D45]/50 shadow-lg flex flex-col justify-between relative overflow-hidden">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-full bg-[#C89D45]/25 border border-[#E2C178]/50 text-[#E2C178] text-[11px] font-bold uppercase tracking-wider">
-                    <i class="fa-solid fa-crown mr-1"></i> Sự Kiện Trọng Đại Hàng Năm
-                  </span>
-                  <span id="foundingYearsBadge" class="text-xs font-bold text-[#E2C178]">Kỷ niệm 6 năm</span>
-                </div>
-                <h4 class="font-serif-luxury text-2xl font-bold text-white leading-snug">
-                  Ngày Thành Lập &amp; Ra Mắt CLB Golf Friendship
-                </h4>
-                <p class="text-xs text-white/80 mt-2 leading-relaxed">
-                  Ra mắt ngày <strong class="text-[#E2C178]">05/11/2020 tại Sân Golf Ruby Tree (Hải Phòng)</strong>. Hàng năm vào dịp 05/11, CLB tổ chức Giải Golf Major Kỷ Niệm Thành Lập &amp; Gala Vinh Danh.
-                </p>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-white/65 block">Ngày kỷ niệm cố định</span>
-                  <span class="font-serif-luxury text-2xl font-bold text-[#E2C178]">05 Tháng 11</span>
-                </div>
-                <div class="text-right">
-                  <span class="text-[11px] uppercase tracking-wider text-white/65 block">Đếm ngược</span>
-                  <span id="foundingCountdownText" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gold-gradient text-[#072215] font-bold text-xs sm:text-sm shadow-md">
-                    <i class="fa-solid fa-hourglass-half"></i> Đang tính...
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card B: Upcoming Member Birthdays & Club Reminders Grid -->
-            <div class="lg:col-span-7 rounded-2xl bg-[#FAF8F3] p-5 sm:p-6 border border-[#C89D45]/35 flex flex-col justify-between">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div>
-                    <h4 id="reminderListHeading" class="font-serif-luxury text-xl sm:text-2xl font-bold text-[#072215] flex items-center gap-2">
-                      <i class="fa-solid fa-cake-candles text-[#A67C27]"></i>
-                      <span>Lịch Nhắc Sinh Nhật &amp; Sự Kiện Sắp Tới</span>
-                    </h4>
-                    <p class="text-xs text-[#4A5550] mt-0.5">Phục vụ Công đoàn CLB (Chủ tịch Công đoàn Ông Lê Quang Thông) tổ chức chúc mừng sinh nhật hội viên.</p>
-                  </div>
-                  <span id="reminderCountBadge" class="px-3 py-1 rounded-full bg-[#072215] text-[#E2C178] text-xs font-bold">18 ngày sinh</span>
-                </div>
-
-                <!-- Dynamic Reminder Cards Container -->
-                <div id="reminderCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
-                  <!-- Populated via JS -->
-                </div>
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-[#C89D45]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A5550]">
-                <span><i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i>Đã cập nhật đầy đủ ngày sinh &amp; size áo: <strong class="text-[#072215]" id="dobFilledCount">18/18</strong> hội viên</span>
-                <button type="button" id="btnRemindUpdateMissingDob" class="font-bold text-[#A67C27] hover:underline flex items-center gap-1">
-                  <i class="fa-solid fa-sliders"></i> Quản lý &amp; Cập nhật thông tin Hội viên
-                </button>
-              </div>
-            </div>
-          </div>
+          <button type="button" data-nav-tab="members" class="px-4 py-2 rounded-xl bg-[#072215] hover:bg-[#134B30] text-[#E2C178] text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 flex-shrink-0">
+            <span>Xem Danh bạ &amp; Sinh nhật</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -1688,16 +1571,14 @@
               <div class="p-4 rounded-2xl bg-[#FAF8F3] border border-[#C89D45]/45 shadow-sm flex flex-col justify-between gap-3"><div class="flex items-start justify-between gap-2"><div class="flex items-start gap-2.5"><div class="w-8 h-8 rounded-xl bg-[#072215] text-[#E2C178] font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">#18</div><div><button type="button" data-open-vip-index="17" class="font-serif-luxury text-xl font-bold text-[#072215] hover:text-[#A67C27] text-left leading-tight flex items-center gap-1.5 flex-wrap"><span>Lê Văn Bảy</span><span class="px-2 py-0.5 rounded-md bg-[#072215] text-[#E2C178] font-sans text-[10px] font-bold"><i class="fa-solid fa-id-card mr-1"></i>Thẻ VIP</span></button><div class="text-xs text-[#4A5550] font-medium mt-0.5">Hội viên CLB • <strong class="text-[#072215]">Áo Size L</strong></div></div></div><span class="inline-block min-w-[68px] px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap text-center bg-gray-200 text-gray-800">Bảng C</span></div><div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#C89D45]/25 text-xs"><div class="bg-white p-2 rounded-xl border border-gray-200/80"><span class="text-[10px] text-gray-500 block">Số vHandicap</span><span class="font-mono font-bold text-emerald-800">#65411</span></div><div class="bg-white p-2 rounded-xl border border-[#C89D45]/50"><span class="text-[10px] text-gray-500 block">Index → HDC Sân</span><span class="font-bold text-[#072215]">22.5 → <span class="text-[#A67C27] font-extrabold">HDC 25</span></span></div><div class="bg-white p-2 rounded-xl border border-gray-200/80"><span class="text-[10px] text-gray-500 block">Sinh nhật</span><span class="font-semibold text-[#072215] block truncate">26/12/1990</span></div></div></div>
             </div>
 
-            <!-- Full 7-Column Table (Default on Desktop, toggleable on Mobile) -->
+            <!-- Full 7-Column Competition Table (Default on Desktop, toggleable on Mobile) -->
             <div id="desktopLeaderboardTableWrap" class="hidden md:block overflow-x-auto mt-4">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-gray-200 text-[11px] uppercase tracking-wider text-[#4A5550]">
                     <th class="py-3 px-2.5">STT</th>
                     <th class="py-3 px-2.5">Hội viên / Chức vụ</th>
-                    <th class="py-3 px-2.5">Ngày sinh</th>
                     <th class="py-3 px-2.5 text-center">Số vHandicap</th>
-                    <th class="py-3 px-2 text-center">Size áo</th>
                     <th class="py-3 px-2.5 text-center" title="Chỉ số Handicap Index gốc trên vHandicap">HDC Index</th>
                     <th class="py-3 px-2.5 text-center bg-amber-50/70 text-[#072215] font-bold" title="Course Handicap tự động quy đổi theo Sân & Tee đang chọn">HDC Sân</th>
                     <th class="py-3 px-2.5 text-center">Bảng</th>
@@ -2288,26 +2169,183 @@
         </div>
       </div>
     </div>
-<section id="members" class="py-20 lg:py-28 bg-emerald-luxury text-white">
+<section id="members" class="py-16 lg:py-24 bg-emerald-luxury text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Quick Member Directory & Birthday Calendar Banner inside Góc Hội Viên -->
-        <div class="mb-12 p-6 sm:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-[#C89D45]/45 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
-          <div class="space-y-2 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E2C178]">
-              <i class="fa-solid fa-calendar-check"></i> Kết nối dữ liệu Hội viên &amp; Công đoàn CLB
-            </span>
-            <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white">
-              Danh Sách 18 Hội Viên, Lịch Nhắc Kỷ Niệm 05/11 &amp; Sinh Nhật Thành Viên
-            </h3>
-            <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-              Toàn bộ bảng danh sách 18 thành viên chính thức, mã số vHandicap VGA, lịch đếm ngược ngày thành lập CLB (05/11/2020) và lịch nhắc sinh nhật từng thành viên đã được tích hợp chung tại mục <strong>Bảng điểm &amp; HDC</strong> để tiện theo dõi và tổ chức Outing hàng tháng.
-            </p>
+
+        <!-- Section Header for Hội Viên -->
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-[#C89D45]/40 text-[#E2C178] text-xs font-bold uppercase tracking-[0.2em] mb-3">
+            Ngôi Nhà Chung • CLB GOLF FRIENDSHIP
+          </span>
+          <h2 class="font-serif-luxury text-3xl sm:text-5xl font-bold text-white">
+            Danh Bạ Hội Viên &amp; Mừng Sinh Nhật
+          </h2>
+          <p class="text-sm sm:text-base text-white/80 mt-3 leading-relaxed">
+            Trân trọng tôn vinh 18 thành viên chính thức gắn kết từ ngày thành lập 05/11/2020 — cùng nhau sẻ chia niềm vui sinh nhật và giữ lửa đam mê golf.
+          </p>
+        </div>
+
+        <!-- LỊCH NHẮC SỰ KIỆN TRỌNG ĐIỂM & SINH NHẬT HỘI VIÊN (CLUB REMINDER HUB - MOVED TO HỘI VIÊN) -->
+        <div id="clubReminderHub" class="mb-12 bg-white text-[#1A2420] rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#C89D45]/60">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#072215] text-[#E2C178] flex items-center justify-center text-xl shadow-md flex-shrink-0">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#A67C27]">Tiện ích Công đoàn &amp; Ban Thư ký</span>
+                  <span id="currentDateBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#C89D45]/40 text-[#072215] text-[11px] font-semibold">Hôm nay</span>
+                </div>
+                <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#072215] mt-0.5">
+                  Lịch Nhắc Ngày Thành Lập CLB (05/11) &amp; Sinh Nhật Thành Viên
+                </h3>
+              </div>
+            </div>
+
+            <!-- Month / Mode Filter Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="reminderMonthFilter" aria-label="Lọc lịch nhắc theo tháng" class="px-3.5 py-2 rounded-xl border border-[#C89D45]/50 text-xs sm:text-sm bg-[#FAF8F3] text-[#072215] font-bold focus:outline-none focus:border-[#072215]">
+                <option value="UPCOMING">🔔 Sắp diễn ra gần nhất (Đếm ngược)</option>
+                <option value="ALL">📅 Toàn bộ 12 tháng trong năm (18/18 Hội viên)</option>
+                <option value="11">🏆 Tháng 11 (Kỷ niệm CLB 05/11 &amp; 2 Sinh nhật)</option>
+                <option value="12">🎂 Tháng 12 (5 Hội viên sinh nhật)</option>
+                <option value="1">🎂 Tháng 1 (2 Hội viên sinh nhật)</option>
+                <option value="2">🎂 Tháng 2 (Sinh nhật Nguyên Chủ tịch CLB)</option>
+                <option value="3">🎂 Tháng 3</option>
+                <option value="4">🎂 Tháng 4 (2 Hội viên sinh nhật)</option>
+                <option value="5">🎂 Tháng 5</option>
+                <option value="6">🎂 Tháng 6 (2 Hội viên sinh nhật)</option>
+                <option value="7">🎂 Tháng 7 (2 Lãnh đạo sinh nhật)</option>
+                <option value="8">🎂 Tháng 8 (1 Hội viên sinh nhật)</option>
+                <option value="9">🎂 Tháng 9</option>
+                <option value="10">🎂 Tháng 10 (1 Hội viên sinh nhật)</option>
+                <option value="MISSING">✅ Kiểm tra hội viên thiếu ngày sinh (0)</option>
+              </select>
+              <button type="button" id="btnOpenBirthdayECardHub" class="px-3.5 py-2 rounded-xl bg-gold-gradient text-[#072215] hover:brightness-110 text-xs font-bold shadow-md transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>🎂 Thiệp Sinh Nhật &amp; Lời Chúc Zalo</span>
+              </button>
+              <button type="button" id="toggleAddCustomReminderBtn" class="px-3.5 py-2 rounded-xl bg-[#072215] hover:bg-[#134B30] text-[#E2C178] text-xs font-bold transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-calendar-plus"></i> <span>+ Thêm lịch nhắc CLB</span>
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
-            <button type="button" data-nav-tab="leaderboard" class="px-6 py-3.5 rounded-2xl bg-gold-gradient text-[#072215] font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition-all flex items-center gap-2">
-              <i class="fa-solid fa-users-viewfinder"></i>
-              <span>Mở Danh Sách Hội Viên &amp; Lịch Nhắc Sinh Nhật</span>
-            </button>
+
+          <!-- Optional Quick Form to Add Custom Club Event Reminder -->
+          <form id="customReminderForm" class="hidden mt-5 p-4 rounded-2xl bg-[#FAF8F3] border border-[#C89D45]/40 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-5">
+              <label for="crTitle" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Tên sự kiện / Lịch nhắc CLB *</label>
+              <input type="text" id="crTitle" required placeholder="VD: Outing Tháng 11 &amp; Mừng Sinh Nhật..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="crDate" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Ngày &amp; Tháng (DD/MM) *</label>
+              <input type="text" id="crDate" required placeholder="VD: 15/11" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="crNote" class="block text-[11px] font-bold uppercase text-[#072215] mb-1">Địa điểm / Ghi chú</label>
+              <input type="text" id="crNote" placeholder="VD: Sân Long Biên" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#072215]" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full py-2 px-3 rounded-xl bg-gold-gradient text-[#072215] font-bold text-xs shadow-sm">
+                Lưu lịch nhắc
+              </button>
+            </div>
+          </form>
+
+          <!-- Top 2 Spotlight Cards: (1) Club Founding Day 05/11 Countdown & (2) Next Upcoming Member Birthdays -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+            <!-- Card A: Founding Anniversary 05/11 Countdown -->
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#072215] via-[#0E3823] to-[#072215] text-white p-6 border border-[#C89D45]/50 shadow-lg flex flex-col justify-between relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-[#C89D45]/25 border border-[#E2C178]/50 text-[#E2C178] text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-crown mr-1"></i> Sự Kiện Trọng Đại Hàng Năm
+                  </span>
+                  <span id="foundingYearsBadge" class="text-xs font-bold text-[#E2C178]">Kỷ niệm 6 năm</span>
+                </div>
+                <h4 class="font-serif-luxury text-2xl font-bold text-white leading-snug">
+                  Ngày Thành Lập &amp; Ra Mắt CLB Golf Friendship
+                </h4>
+                <p class="text-xs text-white/80 mt-2 leading-relaxed">
+                  Ra mắt ngày <strong class="text-[#E2C178]">05/11/2020 tại Sân Golf Ruby Tree (Hải Phòng)</strong>. Hàng năm vào dịp 05/11, CLB tổ chức Giải Golf Major Kỷ Niệm Thành Lập &amp; Gala Vinh Danh.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-white/65 block">Ngày kỷ niệm cố định</span>
+                  <span class="font-serif-luxury text-2xl font-bold text-[#E2C178]">05 Tháng 11</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] uppercase tracking-wider text-white/65 block">Đếm ngược</span>
+                  <span id="foundingCountdownText" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gold-gradient text-[#072215] font-bold text-xs sm:text-sm shadow-md">
+                    <i class="fa-solid fa-hourglass-half"></i> Đang tính...
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card B: Upcoming Member Birthdays & Club Reminders Grid -->
+            <div class="lg:col-span-7 rounded-2xl bg-[#FAF8F3] p-5 sm:p-6 border border-[#C89D45]/35 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h4 id="reminderListHeading" class="font-serif-luxury text-xl sm:text-2xl font-bold text-[#072215] flex items-center gap-2">
+                      <i class="fa-solid fa-cake-candles text-[#A67C27]"></i>
+                      <span>Lịch Nhắc Sinh Nhật &amp; Sự Kiện Sắp Tới</span>
+                    </h4>
+                    <p class="text-xs text-[#4A5550] mt-0.5">Phục vụ Ban Điều Hành &amp; Công đoàn CLB tổ chức chúc mừng sinh nhật hội viên.</p>
+                  </div>
+                  <span id="reminderCountBadge" class="px-3 py-1 rounded-full bg-[#072215] text-[#E2C178] text-xs font-bold">18 ngày sinh</span>
+                </div>
+
+                <!-- Dynamic Reminder Cards Container -->
+                <div id="reminderCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#C89D45]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A5550]">
+                <span><i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i>Đã cập nhật đầy đủ ngày sinh &amp; size áo: <strong class="text-[#072215]" id="dobFilledCount">18/18</strong> hội viên</span>
+                <button type="button" id="btnRemindUpdateMissingDob" class="font-bold text-[#A67C27] hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-sliders"></i> Quản lý &amp; Cập nhật thông tin Hội viên
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DANH BẠ 18 HỘI VIÊN CHÍNH THỨC (SOLEMN DIRECTORY IN HỘI VIÊN) -->
+        <div id="officialMembersDirectoryCard" class="mb-16 bg-white text-[#1A2420] rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#C89D45]/60">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#072215] text-[#E2C178] text-[11px] font-bold uppercase tracking-wider">
+                  <i class="fa-solid fa-id-card mr-1"></i> Danh Bạ Chính Thức
+                </span>
+                <span id="directoryTotalBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#C89D45]/50 text-[#072215] text-xs font-bold">18 hội viên</span>
+              </div>
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#072215] mt-2">
+                Danh Sách 18 Hội Viên Chính Thức &amp; Thẻ VIP
+              </h3>
+              <p class="text-xs sm:text-sm text-[#4A5550] mt-1">
+                Chạm vào tên bất kỳ hội viên nào để mở <strong>Thẻ Hội Viên VIP</strong> kèm mã QR Check-in, ngày sinh nhật, size áo và mã số vHandicap.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass text-xs text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="directorySearchInput" placeholder="Tìm tên, chức vụ, sinh nhật..." class="pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#072215]" />
+              </div>
+              <button type="button" data-nav-tab="leaderboard" class="px-3.5 py-2 rounded-xl bg-gold-gradient text-[#072215] font-bold text-xs shadow-sm hover:brightness-110 transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-ranking-star"></i> <span>Xem Bảng điểm &amp; HDC</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Column Solemn Directory Grid -->
+          <div id="officialMembersDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            <!-- Populated via JS renderMembersDirectory() -->
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -5030,32 +5068,18 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
         });
 
         if (rows.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="9" class="py-6 text-center text-gray-500 text-sm">Không tìm thấy golfer phù hợp với bộ lọc.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-gray-500 text-sm">Không tìm thấy golfer phù hợp với bộ lọc.</td></tr>';
           var mc = document.getElementById('mobileLeaderboardCards');
           if (mc) mc.innerHTML = '<div class="py-6 text-center text-gray-500 text-sm">Không tìm thấy golfer phù hợp với bộ lọc.</div>';
+          renderMembersDirectory();
           return;
         }
 
         tbody.innerHTML = rows.map(function (r, idx) {
           var badgeColor = r.flight === 'A' ? 'bg-[#072215] text-[#E2C178]' : (r.flight === 'B' ? 'bg-[#C89D45]/20 text-[#072215]' : 'bg-gray-100 text-gray-700');
-          var bdayInfo = getBirthdayCountdownInfo(r.dob);
-          var dobBadge = '';
-          if (bdayInfo) {
-            if (bdayInfo.daysLeft === 0) {
-              dobBadge = '<div class="mt-0.5"><span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">🎉 Hôm nay sinh nhật!</span></div>';
-            } else if (bdayInfo.daysLeft <= 45) {
-              dobBadge = '<div class="mt-0.5"><span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">🎂 Còn ' + bdayInfo.daysLeft + ' ngày (T' + bdayInfo.month + ')</span></div>';
-            } else {
-              dobBadge = '<div class="mt-0.5"><span class="text-[10px] text-gray-500">Tháng ' + bdayInfo.month + ' • Còn ' + bdayInfo.daysLeft + ' ngày</span></div>';
-            }
-          }
-          var dobHtml = r.dob
-            ? '<div><span class="inline-flex items-center gap-1.5 text-xs text-[#072215] font-semibold whitespace-nowrap"><i class="fa-solid fa-cake-candles text-[#C89D45] text-[11px]"></i> ' + r.dob + '</span>' + dobBadge + '</div>'
-            : '<span class="text-xs text-gray-400 italic">Chưa cập nhật</span>';
           var vhHtml = r.vhandicap
             ? '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold tracking-wide whitespace-nowrap"><i class="fa-solid fa-id-card text-[10px] text-emerald-600"></i> #' + r.vhandicap + '</span>'
             : '<span class="text-xs text-amber-600 italic">Chưa có mã</span>';
-          var sizeHtml = '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FAF8F3] text-[#072215] border border-[#C89D45]/40 text-xs font-bold whitespace-nowrap">' + (r.shirtSize || 'L') + '</span>';
 
           return (
             '<tr class="hover:bg-[#FAF8F3] transition-colors">' +
@@ -5069,9 +5093,7 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
                 '</div>' +
                 '<div class="text-xs text-[#4A5550] mt-0.5">' + r.role + '</div>' +
               '</td>' +
-              '<td class="py-3.5 px-2.5">' + dobHtml + '</td>' +
               '<td class="py-3.5 px-2.5 text-center">' + vhHtml + '</td>' +
-              '<td class="py-3.5 px-2 text-center">' + sizeHtml + '</td>' +
               '<td class="py-3.5 px-2.5 text-center font-mono text-xs font-semibold text-gray-600">' + r.hdcIndex.toFixed(1) + '</td>' +
               '<td class="py-3.5 px-2.5 text-center bg-amber-50/40"><span class="px-2.5 py-1 rounded-lg bg-[#072215] text-[#E2C178] font-bold text-xs shadow-sm">' + r.hdc + '</span></td>' +
               '<td class="py-3.5 px-2.5 text-center"><span class="inline-block min-w-[68px] px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap text-center ' + badgeColor + '">Bảng ' + r.flight + '</span></td>' +
@@ -5085,13 +5107,6 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
         if (mobileCardsEl) {
           mobileCardsEl.innerHTML = rows.map(function (r, idx) {
             var badgeColor = r.flight === 'A' ? 'bg-[#072215] text-[#E2C178]' : (r.flight === 'B' ? 'bg-[#C89D45]/25 text-[#072215]' : 'bg-gray-200 text-gray-800');
-            var bdayInfo = getBirthdayCountdownInfo(r.dob);
-            var bdayTag = '';
-            if (bdayInfo) {
-              bdayTag = bdayInfo.daysLeft === 0
-                ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">🎉 Hôm nay SN!</span>'
-                : '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-semibold">🎂 Còn ' + bdayInfo.daysLeft + ' ngày</span>';
-            }
             return (
               '<div class="p-4 rounded-2xl bg-[#FAF8F3] border border-[#C89D45]/45 shadow-sm flex flex-col justify-between gap-3">' +
                 '<div class="flex items-start justify-between gap-2">' +
@@ -5102,7 +5117,7 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
                         '<span>' + r.name + '</span>' +
                         '<span class="px-2 py-0.5 rounded-md bg-[#072215] text-[#E2C178] font-sans text-[10px] font-bold"><i class="fa-solid fa-id-card mr-1"></i>Thẻ VIP</span>' +
                       '</button>' +
-                      '<div class="text-xs text-[#4A5550] font-medium mt-0.5">' + r.role + ' • <strong class="text-[#072215]">Áo Size ' + (r.shirtSize || 'L') + '</strong></div>' +
+                      '<div class="text-xs text-[#4A5550] font-medium mt-0.5">' + r.role + '</div>' +
                     '</div>' +
                   '</div>' +
                   '<span class="inline-block min-w-[68px] px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap text-center ' + badgeColor + '">Bảng ' + r.flight + '</span>' +
@@ -5117,15 +5132,80 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
                     '<span class="font-bold text-[#072215]">' + r.hdcIndex.toFixed(1) + ' → <span class="text-[#A67C27] font-extrabold">HDC ' + r.hdc + '</span></span>' +
                   '</div>' +
                   '<div class="bg-white p-2 rounded-xl border border-gray-200/80">' +
-                    '<span class="text-[10px] text-gray-500 block">Sinh nhật</span>' +
-                    '<span class="font-semibold text-[#072215] block truncate">' + (r.dob || 'Chưa có') + '</span>' +
+                    '<span class="text-[10px] text-gray-500 block">Net Score</span>' +
+                    '<span class="font-extrabold text-[#A67C27] text-sm">' + r.net + '</span>' +
                   '</div>' +
                 '</div>' +
-                (bdayTag ? '<div class="flex justify-end">' + bdayTag + '</div>' : '') +
               '</div>'
             );
           }).join('');
         }
+        renderMembersDirectory();
+      }
+
+      // Render Official Members Directory inside #view-members
+      function renderMembersDirectory() {
+        var grid = document.getElementById('officialMembersDirectoryGrid');
+        if (!grid) return;
+        var searchEl = document.getElementById('directorySearchInput');
+        var totalBadge = document.getElementById('directoryTotalBadge');
+        var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var list = leaderboardData.filter(function (r) {
+          return !q ||
+            r.name.toLowerCase().indexOf(q) !== -1 ||
+            r.role.toLowerCase().indexOf(q) !== -1 ||
+            (r.dob && r.dob.indexOf(q) !== -1) ||
+            (r.vhandicap && r.vhandicap.toLowerCase().indexOf(q) !== -1);
+        });
+        if (totalBadge) totalBadge.textContent = list.length + ' hội viên';
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="col-span-full py-8 text-center text-gray-500 text-sm">Không tìm thấy hội viên phù hợp.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (r) {
+          var badgeColor = r.flight === 'A' ? 'bg-[#072215] text-[#E2C178]' : (r.flight === 'B' ? 'bg-[#C89D45]/25 text-[#072215]' : 'bg-gray-200 text-gray-800');
+          var bdayInfo = getBirthdayCountdownInfo(r.dob);
+          var dobBadge = '';
+          if (bdayInfo) {
+            if (bdayInfo.daysLeft === 0) {
+              dobBadge = '<span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">🎉 Hôm nay SN!</span>';
+            } else if (bdayInfo.daysLeft <= 45) {
+              dobBadge = '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">🎂 Còn ' + bdayInfo.daysLeft + ' ngày</span>';
+            }
+          }
+          return (
+            '<div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#C89D45]/45 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="flex items-start gap-3">' +
+                  '<div class="w-9 h-9 rounded-xl bg-[#072215] text-[#E2C178] font-bold text-xs flex items-center justify-center flex-shrink-0">#' + r.rank + '</div>' +
+                  '<div>' +
+                    '<button type="button" data-open-vip-index="' + (r.rank - 1) + '" class="font-serif-luxury text-xl font-bold text-[#072215] hover:text-[#A67C27] text-left leading-tight flex items-center gap-1.5 flex-wrap">' +
+                      '<span>' + r.name + '</span>' +
+                      '<span class="px-2 py-0.5 rounded-md bg-[#072215] text-[#E2C178] font-sans text-[10px] font-bold"><i class="fa-solid fa-id-card mr-1"></i>Thẻ VIP</span>' +
+                    '</button>' +
+                    '<div class="text-xs text-[#4A5550] font-medium mt-0.5">' + r.role + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="inline-block min-w-[64px] px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap text-center ' + badgeColor + '">Bảng ' + r.flight + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#C89D45]/25 text-xs">' +
+                '<div class="bg-white p-2 rounded-xl border border-gray-200/80">' +
+                  '<span class="text-[10px] text-gray-500 block">Ngày sinh</span>' +
+                  '<span class="font-semibold text-[#072215]"><i class="fa-solid fa-cake-candles text-[#C89D45] mr-1"></i>' + (r.dob || '—') + '</span>' +
+                '</div>' +
+                '<div class="bg-white p-2 rounded-xl border border-gray-200/80">' +
+                  '<span class="text-[10px] text-gray-500 block">Size áo</span>' +
+                  '<span class="font-bold text-[#072215]">' + (r.shirtSize || 'L') + '</span>' +
+                '</div>' +
+                '<div class="bg-white p-2 rounded-xl border border-gray-200/80">' +
+                  '<span class="text-[10px] text-gray-500 block">vHandicap</span>' +
+                  '<span class="font-mono font-bold text-emerald-800">' + (r.vhandicap ? '#' + r.vhandicap : '—') + '</span>' +
+                '</div>' +
+              '</div>' +
+              (dobBadge ? '<div class="flex justify-end">' + dobBadge + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
       }
 
       // Course Handicap & Net Score Calculator (Synced with Golf Course & Member Selector)
@@ -5760,6 +5840,21 @@ TM. Ban Chấp Hành CLB Golf Friendship</textarea>
               openVipMemberCard(idx);
             }
           });
+        }
+
+        var directoryGrid = document.getElementById('officialMembersDirectoryGrid');
+        if (directoryGrid) {
+          directoryGrid.addEventListener('click', function (e) {
+            var vipBtn = e.target.closest('[data-open-vip-index]');
+            if (vipBtn) {
+              var idx = parseInt(vipBtn.getAttribute('data-open-vip-index'), 10);
+              openVipMemberCard(idx);
+            }
+          });
+        }
+        var directorySearchInput = document.getElementById('directorySearchInput');
+        if (directorySearchInput) {
+          directorySearchInput.addEventListener('input', renderMembersDirectory);
         }
 
         if (btnModeCards && btnModeTable && mobileCardsContainer && desktopTableWrap) {
